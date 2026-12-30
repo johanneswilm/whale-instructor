@@ -113,15 +113,17 @@ class _HidrawDevice:
 
 
 class _HidapiDevice:
-    """Windows/macOS transport: hidapi bindings (the `hid` package —
+    """Windows/macOS transport: hidapi bindings (the `hidapi` package —
     prebuilt wheels on both platforms, no compiler needed)."""
 
     def __init__(self):
-        if _hidapi is None:
+        # The PyPI package `hid` installs a module of the same name with a
+        # different interface (hid.Device instead of hid.device).
+        if not hasattr(_hidapi, 'device'):
             raise SystemExit(
-                'USB support on Windows/macOS needs the `hid` package — '
-                'install whale-instructor with pip (it pulls `hid` in '
-                'automatically there) or run: pip install hid')
+                'USB support on Windows/macOS needs the `hidapi` package '
+                '(not `hid`) — install "whale-instructor[usb]" or run: '
+                'pip uninstall hid; pip install hidapi')
         entries = sorted(_hidapi.enumerate(VID, PID),
                          key=lambda e: e.get('interface_number', 0))
         if not entries:

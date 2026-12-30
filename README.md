@@ -110,7 +110,7 @@ The USB uploader talks to the controller directly through `/dev/hidraw`
 
 **macOS and Windows** are supported as well:
 
-- `pipx install whale-instructor` works there and pulls in the `hid`
+- `pipx install "whale-instructor[usb]"` works there and pulls in the `hidapi`
   package (hidapi bindings — prebuilt wheels, no compiler) for the USB
   uploader; the Linux install stays stdlib-only.
 - `whale-fetch-toolchain fetch` resolves a prebuilt arm-none-eabi-gcc
